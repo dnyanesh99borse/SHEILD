@@ -96,23 +96,19 @@ export default function SakhiAssistant({
   const sendingRef = useRef(false);
 
 
-  // Track page navigation
+  //====================== Track page navigation ============================
   const location = useLocation();
-  const previousPathRef = useRef(location.pathname);
+  const [previousPath, setPreviousPath] = useState(location.pathname);
 
-  // Minimize Sakhi whenever the user navigates to another page
-  useEffect(() => {
-    if (previousPathRef.current !== location.pathname) {
-      previousPathRef.current = location.pathname;
-      setMinimized(true);
-    }
-  }, [location.pathname]);
-
+  if (previousPath !== location.pathname) {
+    setPreviousPath(location.pathname);
+    setMinimized(location.pathname !== "/");
+  }
 
   /* ================= AUTO MINIMIZE ON SCROLL ================= */
 
   useEffect(() => {
-    if (!autoMinimizeOnScroll || inline) {
+    if (!autoMinimizeOnScroll || inline || location.pathname !== "/") {
       return undefined;
     }
 
@@ -125,18 +121,14 @@ export default function SakhiAssistant({
         const shouldMinimize = window.scrollY > collapseAfter;
 
         setMinimized(previous =>
-          previous === shouldMinimize
-            ? previous
-            : shouldMinimize
+          previous === shouldMinimize ? previous : shouldMinimize
         );
 
         animationFrameId = null;
       });
     };
 
-    window.addEventListener("scroll", handleScroll, {
-      passive: true
-    });
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
@@ -145,7 +137,7 @@ export default function SakhiAssistant({
         window.cancelAnimationFrame(animationFrameId);
       }
     };
-  }, [autoMinimizeOnScroll, collapseAfter, inline]);
+  }, [autoMinimizeOnScroll, collapseAfter, inline, location.pathname]);
 
   /* ================= INTERNAL CHAT SCROLL ================= */
 

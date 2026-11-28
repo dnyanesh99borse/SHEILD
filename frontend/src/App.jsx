@@ -23,7 +23,7 @@ import RiskMap from './pages/RiskMap/RiskMap.jsx';
 import RegionAnalysis from './pages/RegionAnalysis/RegionAnalysis.jsx';
 import DataInsights from './pages/DataInsights/DataInsights.jsx';
 import DataSources from './pages/DataSources/DataSources.jsx';
-
+import SakhiAssistant from './components/ChatBot/ChatBot.jsx';
 
 // Temporary page component.
 // We'll replace these placeholders with the original SHIELD pages.
@@ -118,6 +118,9 @@ function AppLayout() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
+
+      <SakhiAssistant />
+
 
       <Footer />
     </div>

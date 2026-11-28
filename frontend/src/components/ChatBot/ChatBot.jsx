@@ -1,17 +1,3 @@
-/**
- * SakhiAssistant.jsx
- * Global Sakhi AI chat assistant.
- *
- * Features:
- * - Opens expanded by default.
- * - Automatically minimizes after the configured scroll threshold.
- * - Automatically expands when scrolling back above the threshold.
- * - Keeps chat scrolling inside the message area (never scrolls the page).
- * - Uses the SHIELD backend /api/chat endpoint for AI responses.
- *
- * Voice input and text-to-speech have intentionally been removed to keep
- * this version focused and avoid browser-permission / speech API issues.
- */
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import "./ChatBot.css";
@@ -28,7 +14,7 @@ const SUGGESTIONS = [
   "Explain Sukanya Samriddhi Yojana",
   "What are women's employment rights in India?",
   "How can child marriage be prevented?",
-  "How can technology support women empowerment?",
+  "How can technology support women empowerment?"
 ];
 
 const createMessage = (role, text, isError = false) => ({
@@ -37,21 +23,23 @@ const createMessage = (role, text, isError = false) => ({
   text,
   time: new Date().toLocaleTimeString([], {
     hour: "2-digit",
-    minute: "2-digit",
+    minute: "2-digit"
   }),
-  isError,
+  isError
 });
+
+/* ================= GEMINI API ================= */
 
 async function callGemini(message, history) {
   const response = await fetch(`${API_BASE}/api/chat`, {
     method: "POST",
     headers: {
-      "Content-Type": "application/json",
+      "Content-Type": "application/json"
     },
     body: JSON.stringify({
       message,
-      history,
-    }),
+      history
+    })
   });
 
   let data;
@@ -63,7 +51,9 @@ async function callGemini(message, history) {
   }
 
   if (!response.ok) {
-    throw new Error(data?.error || `Request failed (${response.status}).`);
+    throw new Error(
+      data?.error || `Request failed (${response.status}).`
+    );
   }
 
   if (typeof data?.reply !== "string" || !data.reply.trim()) {
@@ -73,54 +63,65 @@ async function callGemini(message, history) {
   return data.reply.trim();
 }
 
+/* ================= MAIN COMPONENT ================= */
+
 export default function SakhiAssistant({
   inline = false,
   autoMinimizeOnScroll = false,
-  collapseAfter = 350,
+  collapseAfter = 350
 }) {
-  const [minimized, setMinimized] = useState(false);
+
+  // Calculate the initial state without updating state inside an effect.
+  const [minimized, setMinimized] = useState(() => {
+    if (
+      typeof window === "undefined" ||
+      inline ||
+      !autoMinimizeOnScroll
+    ) {
+      return false;
+    }
+
+    return window.scrollY > collapseAfter;
+  });
+
   const [messages, setMessages] = useState(() => [
-    createMessage("bot", WELCOME_TEXT),
+    createMessage("bot", WELCOME_TEXT)
   ]);
+
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
 
   const messagesRef = useRef(null);
-  const inputRef = useRef(null);
   const historyRef = useRef([]);
   const sendingRef = useRef(false);
 
-  /*
-   * Automatically minimize on scroll down and expand on scroll up.
-   * The initial state is also checked when the component mounts.
-   */
+  /* ================= AUTO MINIMIZE ON SCROLL ================= */
+
   useEffect(() => {
     if (!autoMinimizeOnScroll || inline) {
-      setMinimized(false);
       return undefined;
     }
 
     let animationFrameId = null;
 
-    const updateMinimizedState = () => {
-      const shouldMinimize = window.scrollY > collapseAfter;
-      setMinimized(shouldMinimize);
-      animationFrameId = null;
-    };
-
     const handleScroll = () => {
       if (animationFrameId !== null) return;
 
-      animationFrameId = window.requestAnimationFrame(
-        updateMinimizedState
-      );
+      animationFrameId = window.requestAnimationFrame(() => {
+        const shouldMinimize = window.scrollY > collapseAfter;
+
+        setMinimized(previous =>
+          previous === shouldMinimize
+            ? previous
+            : shouldMinimize
+        );
+
+        animationFrameId = null;
+      });
     };
 
-    // Apply the correct state on first render / page restoration.
-    updateMinimizedState();
-
     window.addEventListener("scroll", handleScroll, {
-      passive: true,
+      passive: true
     });
 
     return () => {
@@ -132,10 +133,8 @@ export default function SakhiAssistant({
     };
   }, [autoMinimizeOnScroll, collapseAfter, inline]);
 
-  /*
-   * Scroll only the chatbot's own message list.
-   * Do not use scrollIntoView(), because it can move the whole page.
-   */
+  /* ================= INTERNAL CHAT SCROLL ================= */
+
   useEffect(() => {
     const container = messagesRef.current;
 
@@ -144,56 +143,60 @@ export default function SakhiAssistant({
     container.scrollTop = container.scrollHeight;
   }, [messages, loading, minimized]);
 
-  const processMessage = useCallback(
-    async (rawText) => {
-      const text = rawText.trim();
+  /* ================= SEND MESSAGE ================= */
 
-      if (!text || sendingRef.current) return;
+  const processMessage = useCallback(async (rawText) => {
+    const text = rawText.trim();
 
-      sendingRef.current = true;
-      setLoading(true);
+    if (!text || sendingRef.current) return;
 
-      const userMessage = createMessage("user", text);
+    sendingRef.current = true;
+    setLoading(true);
+    setInput("");
 
-      setMessages((previous) => [...previous, userMessage]);
-      setInput("");
+    setMessages(previous => [
+      ...previous,
+      createMessage("user", text)
+    ]);
 
-      const currentHistory = [...historyRef.current];
+    const currentHistory = [...historyRef.current];
 
-      try {
-        const reply = await callGemini(text, currentHistory);
+    try {
+      const reply = await callGemini(text, currentHistory);
 
-        historyRef.current = [
-          ...currentHistory,
-          { role: "user", text },
-          { role: "model", text: reply },
-        ];
+      historyRef.current = [
+        ...currentHistory,
+        { role: "user", text },
+        { role: "model", text: reply }
+      ];
 
-        setMessages((previous) => [
-          ...previous,
-          createMessage("bot", reply),
-        ]);
-      } catch (error) {
-        const message =
-          error instanceof Error
-            ? error.message
-            : "Something went wrong. Please try again.";
+      setMessages(previous => [
+        ...previous,
+        createMessage("bot", reply)
+      ]);
 
-        setMessages((previous) => [
-          ...previous,
-          createMessage(
-            "bot",
-            `Sorry, I couldn't get a response. ${message}`,
-            true
-          ),
-        ]);
-      } finally {
-        sendingRef.current = false;
-        setLoading(false);
-      }
-    },
-    []
-  );
+    } catch (error) {
+      const errorMessage =
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again.";
+
+      setMessages(previous => [
+        ...previous,
+        createMessage(
+          "bot",
+          `Sorry, I couldn't get a response. ${errorMessage}`,
+          true
+        )
+      ]);
+
+    } finally {
+      sendingRef.current = false;
+      setLoading(false);
+    }
+  }, []);
+
+  /* ================= INPUT HANDLERS ================= */
 
   const handleSend = () => {
     if (!input.trim() || loading) return;
@@ -207,6 +210,13 @@ export default function SakhiAssistant({
     }
   };
 
+  const handleSuggestion = (suggestion) => {
+    if (loading) return;
+    processMessage(suggestion);
+  };
+
+  /* ================= CLEAR CHAT ================= */
+
   const handleClearChat = () => {
     if (sendingRef.current) return;
 
@@ -215,100 +225,217 @@ export default function SakhiAssistant({
     setInput("");
   };
 
-  const handleSuggestion = (suggestion) => {
-    if (loading) return;
-    processMessage(suggestion);
-  };
+  /* ================= CIRCULAR MINIMIZED BUTTON ================= */
+
+  const panelStyle = minimized
+    ? {
+      position: "fixed",
+      right: "28px",
+      bottom: "28px",
+      width: "68px",
+      height: "68px",
+      minWidth: "68px",
+      minHeight: "68px",
+      maxWidth: "68px",
+      maxHeight: "68px",
+      padding: 0,
+      borderRadius: "50%",
+      overflow: "hidden",
+      background: "linear-gradient(135deg, #d4a843, #2a9d8f)",
+      border: "2px solid rgba(212, 168, 67, 0.7)",
+      boxShadow: "0 5px 25px rgba(0,0,0,0.35)",
+      cursor: "pointer",
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      justifyContent: "center",
+      animation: "none",
+      transition: "transform 0.25s ease, box-shadow 0.25s ease"
+    }
+    : {};
+
+  const headerStyle = minimized
+    ? {
+      width: "100%",
+      height: "100%",
+      minHeight: 0,
+      padding: 0,
+      margin: 0,
+      border: "none",
+      borderRadius: "50%",
+      background: "transparent",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      cursor: "pointer"
+    }
+    : {};
+
+  const avatarStyle = minimized
+    ? {
+      width: "46px",
+      height: "46px",
+      minWidth: "46px",
+      margin: 0,
+      borderRadius: "50%",
+      fontSize: "25px",
+      background: "rgba(255,255,255,0.18)",
+      boxShadow: "none"
+    }
+    : {};
 
   const panelClassName = [
     "sakhi-panel",
     inline ? "sakhi-inline" : "",
-    minimized ? "sakhi-minimized" : "",
-  ]
-    .filter(Boolean)
-    .join(" ");
+    minimized ? "sakhi-minimized" : ""
+  ].filter(Boolean).join(" ");
 
   const statusText = loading
     ? "Thinking..."
     : "Gender Equity Assistant";
 
+  /* ================= RENDER ================= */
+
   return (
     <div className="sakhi-root">
+
       <section
         className={panelClassName}
+        style={panelStyle}
         aria-label="Sakhi AI chat assistant"
       >
-        {/* Header */}
+
+        {/* HEADER */}
+
         <header
           className={`sakhi-header ${minimized ? "sakhi-minimized-hdr" : ""
             }`}
+          style={headerStyle}
+          onClick={minimized ? () => setMinimized(false) : undefined}
+          onKeyDown={
+            minimized
+              ? event => {
+                if (
+                  event.key === "Enter" ||
+                  event.key === " "
+                ) {
+                  event.preventDefault();
+                  setMinimized(false);
+                }
+              }
+              : undefined
+          }
+          role={minimized ? "button" : undefined}
+          tabIndex={minimized ? 0 : undefined}
+          title={minimized ? "Open Sakhi AI" : "Sakhi AI"}
         >
-          <div style={{ display: "flex", alignItems: "center", minWidth: 0 }}>
-            <div className="sakhi-avatar">
+
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              minWidth: 0
+            }}
+          >
+
+            <div
+              className="sakhi-avatar"
+              style={avatarStyle}
+            >
               <span role="img" aria-label="Lotus">
                 🌸
               </span>
-              <span
-                className={`sakhi-dot ${loading ? "loading" : ""}`}
-              />
+
+              {!minimized && (
+                <span
+                  className={`sakhi-dot ${loading ? "loading" : ""
+                    }`}
+                />
+              )}
             </div>
 
-            <div className="sakhi-hinfo">
-              <div className="sakhi-hname">Sakhi AI</div>
-              <div className="sakhi-hstatus">{statusText}</div>
-            </div>
+            {!minimized && (
+              <div className="sakhi-hinfo">
+                <div className="sakhi-hname">
+                  Sakhi AI
+                </div>
+
+                <div className="sakhi-hstatus">
+                  {statusText}
+                </div>
+              </div>
+            )}
+
           </div>
 
-          <div className="sakhi-hbtns">
-            <button
-              type="button"
-              className="sakhi-hbtn"
-              onClick={handleClearChat}
-              disabled={loading}
-              title="Clear conversation"
-              aria-label="Clear conversation"
-            >
-              🗑
-            </button>
+          {!minimized && (
+            <div className="sakhi-hbtns">
 
-            {!inline && (
               <button
                 type="button"
                 className="sakhi-hbtn"
-                onClick={() => setMinimized((previous) => !previous)}
-                title={minimized ? "Expand chat" : "Minimize chat"}
-                aria-label={minimized ? "Expand chat" : "Minimize chat"}
-                aria-expanded={!minimized}
+                onClick={handleClearChat}
+                disabled={loading}
+                title="Clear conversation"
+                aria-label="Clear conversation"
               >
-                {minimized ? "▲" : "▼"}
+                🗑
               </button>
-            )}
-          </div>
+
+              {!inline && (
+                <button
+                  type="button"
+                  className="sakhi-hbtn"
+                  onClick={() => setMinimized(true)}
+                  title="Minimize chat"
+                  aria-label="Minimize chat"
+                >
+                  ▼
+                </button>
+              )}
+
+            </div>
+          )}
+
         </header>
 
-        {/* Chat content is hidden while minimized. */}
+        {/* CHAT CONTENT */}
+
         {!minimized && (
           <>
+
             <div className="sakhi-langstrip">
               <span className="sakhi-lchip">English</span>
               <span className="sakhi-lchip">Hindi</span>
               <span className="sakhi-lchip">Hinglish</span>
             </div>
 
-            <div className="sakhi-msgs" ref={messagesRef}>
-              {messages.map((message) => (
+            {/* MESSAGES */}
+
+            <div
+              className="sakhi-msgs"
+              ref={messagesRef}
+            >
+
+              {messages.map(message => (
                 <div
                   key={message.id}
-                  className={`sakhi-row ${message.role === "user" ? "sakhi-user" : ""
+                  className={`sakhi-row ${message.role === "user"
+                      ? "sakhi-user"
+                      : ""
                     }`}
                 >
+
                   <div className={`sakhi-mavatar ${message.role}`}>
                     {message.role === "bot" ? "🌸" : "👤"}
                   </div>
 
                   <div className="sakhi-mcontent">
+
                     <div
-                      className={`sakhi-bubble ${message.role} ${message.isError ? "error" : ""
+                      className={`sakhi-bubble ${message.role
+                        } ${message.isError ? "error" : ""
                         }`}
                     >
                       {message.text}
@@ -320,20 +447,24 @@ export default function SakhiAssistant({
                         justifyContent:
                           message.role === "user"
                             ? "flex-end"
-                            : "flex-start",
+                            : "flex-start"
                       }}
                     >
                       <span className="sakhi-mtime">
                         {message.time}
                       </span>
                     </div>
+
                   </div>
                 </div>
               ))}
 
               {loading && (
                 <div className="sakhi-typing">
-                  <div className="sakhi-mavatar bot">🌸</div>
+                  <div className="sakhi-mavatar bot">
+                    🌸
+                  </div>
+
                   <div className="sakhi-tbubble">
                     <span className="sakhi-tdot" />
                     <span className="sakhi-tdot" />
@@ -341,16 +472,21 @@ export default function SakhiAssistant({
                   </div>
                 </div>
               )}
+
             </div>
+
+            {/* SUGGESTED QUESTIONS */}
 
             {messages.length === 1 && (
               <div className="sakhi-chips">
+
                 <div className="sakhi-chips-lbl">
                   Suggested questions
                 </div>
 
                 <div className="sakhi-chips-row">
-                  {SUGGESTIONS.map((suggestion) => (
+
+                  {SUGGESTIONS.map(suggestion => (
                     <button
                       type="button"
                       key={suggestion}
@@ -361,29 +497,34 @@ export default function SakhiAssistant({
                       {suggestion}
                     </button>
                   ))}
+
                 </div>
               </div>
             )}
 
-            {/* Message input */}
+            {/* INPUT AREA */}
+
             <div className="sakhi-inputarea">
+
               <div className="sakhi-inputrow">
+
                 <textarea
-                  ref={inputRef}
                   className="sakhi-textarea"
                   value={input}
                   rows={1}
                   placeholder="Type your message..."
                   aria-label="Type your message"
-                  onChange={(event) => setInput(event.target.value)}
+                  onChange={event => setInput(event.target.value)}
                   onKeyDown={handleKeyDown}
                   disabled={loading}
-                  onInput={(event) => {
+                  onInput={event => {
                     event.currentTarget.style.height = "auto";
-                    event.currentTarget.style.height = `${Math.min(
-                      event.currentTarget.scrollHeight,
-                      76
-                    )}px`;
+
+                    event.currentTarget.style.height =
+                      `${Math.min(
+                        event.currentTarget.scrollHeight,
+                        76
+                      )}px`;
                   }}
                 />
 
@@ -398,15 +539,20 @@ export default function SakhiAssistant({
                 >
                   ➤
                 </button>
+
               </div>
 
               <div className="sakhi-footer">
                 Sakhi AI · Gender Equity Assistant
               </div>
+
             </div>
+
           </>
         )}
+
       </section>
+
     </div>
   );
 }

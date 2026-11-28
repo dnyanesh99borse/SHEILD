@@ -121,8 +121,9 @@ function AppLayout() {
       {/* Global Sakhi Assistant */}
       <SakhiAssistant
         autoMinimizeOnScroll={true}
-        collapseAfter={300}
+        collapseAfter={350}
       />
+
 
       <Footer />
     </div>

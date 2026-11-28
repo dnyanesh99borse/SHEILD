@@ -605,86 +605,8 @@ export default function Home() {
           opacity: heroLoaded ? 1 : 0,
           transition: "opacity 1.2s 0.4s",
         }}>
-          // {/* Outer ring */}
-          <div style={{
-            position: "absolute", inset: 0, borderRadius: "50%",
-            border: "1px solid rgba(184,146,46,0.15)",
-            animation: "spin-cw 28s linear infinite",
-          }} />
-          {/* Inner dashed ring */}
-          <div style={{
-            position: "absolute", inset: 22, borderRadius: "50%",
-            border: "1px dashed rgba(42,157,143,0.12)",
-            animation: "spin-ccw 38s linear infinite",
-          }} />
-          {/* Ambient glow */}
-          <div style={{
-            position: "absolute", inset: -80, borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(184,146,46,0.06) 0%, transparent 65%)",
-            animation: "breathe 5s ease-in-out infinite",
-          }} />
 
-          <svg viewBox="0 0 480 480" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
-            <defs>
-              <radialGradient id="figG" cx="50%" cy="36%" r="55%">
-                <stop offset="0%" stopColor="#d4a843" stopOpacity="0.85" />
-                <stop offset="50%" stopColor="#b8922e" stopOpacity="0.6" />
-                <stop offset="100%" stopColor="#2a9d8f" stopOpacity="0.08" />
-              </radialGradient>
-              <linearGradient id="crownLG" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#d4a843" />
-                <stop offset="100%" stopColor="#2a9d8f" />
-              </linearGradient>
-              <radialGradient id="ambG2" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#b8922e" stopOpacity="0.07" />
-                <stop offset="100%" stopColor="transparent" />
-              </radialGradient>
-              <filter id="figBlur">
-                <feGaussianBlur stdDeviation="4" result="b" />
-                <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
-              </filter>
-            </defs>
 
-            {/* Background glow circle */}
-            <circle cx="240" cy="240" r="215" fill="url(#ambG2)" />
-
-            <g filter="url(#figBlur)">
-              {/* Hair */}
-              <path d="M178 142 Q162 104 190 82 Q216 62 240 84 Q264 62 290 82 Q318 104 302 142 Q296 90 240 84 Q184 90 178 142Z" fill="#0f1923" opacity="0.45" />
-              <path d="M175 148 Q158 184 168 220 Q157 198 175 148Z" fill="#0f1923" opacity="0.3" />
-              <path d="M305 148 Q322 184 312 220 Q323 198 305 148Z" fill="#0f1923" opacity="0.3" />
-              {/* Head */}
-              <ellipse cx="240" cy="155" rx="64" ry="70" fill="url(#figG)" />
-              {/* Neck */}
-              <rect x="226" y="218" width="28" height="24" rx="8" fill="url(#figG)" opacity="0.8" />
-              {/* Body / shoulders */}
-              <path d="M166 245 Q194 232 222 242 L226 246 L226 302 L254 302 L254 246 L258 242 Q286 232 314 245 Q340 266 332 320 L286 320 Q282 284 240 280 Q198 284 194 320 L148 320 Q140 266 166 245Z" fill="url(#figG)" opacity="0.78" />
-              {/* Crown */}
-              <path d="M206 94 L214 74 L228 88 L240 68 L252 88 L266 74 L274 94Z" fill="url(#crownLG)" opacity="0.7" />
-              <circle cx="240" cy="68" r="5" fill="#d4a843" opacity="0.9" />
-              <circle cx="214" cy="74" r="3.5" fill="#2a9d8f" opacity="0.8" />
-              <circle cx="266" cy="74" r="3.5" fill="#2a9d8f" opacity="0.8" />
-              {/* Subtle sparkles */}
-              <text x="124" y="120" fill="#b8922e" fontSize="14" opacity="0.55">✦</text>
-              <text x="336" y="136" fill="#2a9d8f" fontSize="11" opacity="0.5">✦</text>
-              <text x="136" y="292" fill="#d4a843" fontSize="9" opacity="0.4">✦</text>
-              <text x="334" y="276" fill="#b8922e" fontSize="13" opacity="0.5">✦</text>
-              {/* Equal sign */}
-              <rect x="214" y="408" width="52" height="5" rx="2.5" fill="url(#crownLG)" opacity="0.6" />
-              <rect x="214" y="422" width="52" height="5" rx="2.5" fill="url(#crownLG)" opacity="0.6" />
-            </g>
-
-            {/* Orbiting dots  */}
-            <g style={{ transformOrigin: "240px 240px", animation: "orbit-a 10s linear infinite" }}>
-              <circle cx="240" cy="118" r="5.5" fill="#b8922e" opacity="0.9" />
-            </g>
-            <g style={{ transformOrigin: "240px 240px", animation: "orbit-b 15s linear infinite" }}>
-              <text x="234" y="86" fill="#2a9d8f" fontSize="13" opacity="0.65">♀</text>
-            </g>
-            <g style={{ transformOrigin: "240px 240px", animation: "orbit-c 20s linear infinite reverse" }}>
-              <circle cx="240" cy="48" r="4" fill="#d4a843" opacity="0.65" />
-            </g>
-          </svg>
         </div>
 
         {/* ── Right: Embedded Sakhi AI Assistant ──

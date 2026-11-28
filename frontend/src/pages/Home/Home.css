@@ -402,6 +402,37 @@
     color: var(--color-gray-600);
 }
 
+
+/* ───────── Home Page Sakhi Integration ───────── */
+
+.home-sakhi-container {
+  width: 100%;
+  max-width: 540px;
+  min-width: 0;
+  margin-inline: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.home-sakhi-container > * {
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .home-sakhi-container {
+    max-width: 620px;
+    margin-top: 36px;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-sakhi-container {
+    margin-top: 24px;
+  }
+}
+
+
+
 /* Responsive */
 @media (max-width: 1024px) {
     .hero-inner {

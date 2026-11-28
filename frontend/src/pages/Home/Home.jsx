@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import './Home.css';
+import SakhiAssistant from "../../components/ChatBot/ChatBot";
+
 // ─── Palette ──────────────────────────────────────────────────────────────────
 //  Background  : #f8f7f4  (warm off-white, clean & fresh)
 //  Surface     : #ffffff
@@ -448,7 +450,7 @@ export default function Home() {
       {/* ════════════════════════════════════════
                       HERO
       ════════════════════════════════════════ */}
-      <section style={{
+      <section id="home-hero" style={{
         position: "relative",
         minHeight: "100vh",
         display: "flex", alignItems: "center",
@@ -560,7 +562,7 @@ export default function Home() {
           </p>
 
 
-          <button className="btn-solid" 
+          <button className="btn-solid"
             onClick={() => navigate("/NGO")}
             style={{
               display: "flex", gap: 16, alignItems: "center",
@@ -603,7 +605,7 @@ export default function Home() {
           opacity: heroLoaded ? 1 : 0,
           transition: "opacity 1.2s 0.4s",
         }}>
-          {/* Outer ring */}
+          // {/* Outer ring */}
           <div style={{
             position: "absolute", inset: 0, borderRadius: "50%",
             border: "1px solid rgba(184,146,46,0.15)",
@@ -672,7 +674,7 @@ export default function Home() {
               <rect x="214" y="422" width="52" height="5" rx="2.5" fill="url(#crownLG)" opacity="0.6" />
             </g>
 
-            {/* Orbiting dots */}
+            {/* Orbiting dots  */}
             <g style={{ transformOrigin: "240px 240px", animation: "orbit-a 10s linear infinite" }}>
               <circle cx="240" cy="118" r="5.5" fill="#b8922e" opacity="0.9" />
             </g>
@@ -684,6 +686,13 @@ export default function Home() {
             </g>
           </svg>
         </div>
+
+        {/* ── Right: Embedded Sakhi AI Assistant ──
+        <div className="home-sakhi-container">
+          <SakhiAssistant inline />
+        </div> */}
+
+
       </section>
 
       {/* ════════════════════════════════════════

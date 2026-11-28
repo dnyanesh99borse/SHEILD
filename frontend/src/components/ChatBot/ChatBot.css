@@ -41,7 +41,6 @@
 /* Chat Window */
 .sakhi-chat-window {
   position: fixed;
-  bottom: 120px;
   right: 30px;
   width: 320px;
   height: 420px;
@@ -60,6 +59,10 @@
 .sakhi-chat-window.show {
   transform: scale(1);
   opacity: 1;
+}
+
+.sakhi-root {
+  position: relative;
 }
 
 /* Header */
@@ -130,3 +133,4 @@
   color: white;
   cursor: pointer;
 }
+

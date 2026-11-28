@@ -8,6 +8,7 @@ import {
 } from 'react-router-dom';
 
 import './App.css';
+
 import Navbar from './components/Navbar/Navbar.jsx';
 import Footer from './components/Footer/Footer.jsx';
 import Home from './pages/Home/Home.jsx';
@@ -25,8 +26,7 @@ import DataInsights from './pages/DataInsights/DataInsights.jsx';
 import DataSources from './pages/DataSources/DataSources.jsx';
 import SakhiAssistant from './components/ChatBot/ChatBot.jsx';
 
-// Temporary page component.
-// We'll replace these placeholders with the original SHIELD pages.
+// Temporary page component
 function PagePlaceholder({ title }) {
   const { id } = useParams();
 
@@ -71,8 +71,7 @@ function AppLayout() {
 
           <Route path="/ngo" element={<NGO />} />
 
-          {/* Authentication-protected routes.
-              Actual authentication will be integrated later. */}
+          {/* Protected Routes */}
           <Route
             path="/data-sources"
             element={
@@ -114,13 +113,16 @@ function AppLayout() {
             element={<PagePlaceholder title="Interventions" />}
           />
 
-          {/* Unknown routes */}
+          {/* Unknown Routes */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
 
-      <SakhiAssistant />
-
+      {/* Global Sakhi Assistant */}
+      <SakhiAssistant
+        autoMinimizeOnScroll={true}
+        collapseAfter={350}
+      />
 
       <Footer />
     </div>

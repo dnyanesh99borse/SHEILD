@@ -18,6 +18,11 @@ import Login from './pages/Auth/Login.jsx';
 import FuturePlanner from './pages/FuturePlanner/FuturePlanner.jsx';
 import HelpBox from './pages/HelpBox.jsx';
 import Leaderboard from './pages/Leaderboard/Leaderboard.jsx';
+import NGO from './pages/NGO/NGO.jsx';
+import RiskMap from './pages/RiskMap/RiskMap.jsx';
+import RegionAnalysis from './pages/RegionAnalysis/RegionAnalysis.jsx';
+import DataInsights from './pages/DataInsights/DataInsights.jsx';
+import DataSources from './pages/DataSources/DataSources.jsx';
 
 
 // Temporary page component.
@@ -64,10 +69,7 @@ function AppLayout() {
 
           <Route path="/leaderboard" element={<Leaderboard />} />
 
-          <Route
-            path="/ngo"
-            element={<PagePlaceholder title="NGO Platform" />}
-          />
+          <Route path="/ngo" element={<NGO />} />
 
           {/* Authentication-protected routes.
               Actual authentication will be integrated later. */}
@@ -75,7 +77,7 @@ function AppLayout() {
             path="/data-sources"
             element={
               <ProtectedRoute>
-                <PagePlaceholder title="Data Sources" />
+                <DataSources />
               </ProtectedRoute>
             }
           />
@@ -84,7 +86,7 @@ function AppLayout() {
             path="/risk-map"
             element={
               <ProtectedRoute allowedRoles={['gov_admin', 'ngo_user']}>
-                <PagePlaceholder title="Risk Map" />
+                <RiskMap />
               </ProtectedRoute>
             }
           />
@@ -93,7 +95,7 @@ function AppLayout() {
             path="/region/:id"
             element={
               <ProtectedRoute allowedRoles={['gov_admin', 'ngo_user']}>
-                <PagePlaceholder title="Region Analysis" />
+                <RegionAnalysis />
               </ProtectedRoute>
             }
           />
@@ -102,7 +104,7 @@ function AppLayout() {
             path="/data-insights"
             element={
               <ProtectedRoute allowedRoles={['gov_admin', 'ngo_user']}>
-                <PagePlaceholder title="Data Insights" />
+                <DataInsights />
               </ProtectedRoute>
             }
           />

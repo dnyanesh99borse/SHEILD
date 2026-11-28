@@ -1,6 +1,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import "./ChatBot.css";
+import { useLocation } from "react-router-dom";
 
 const API_BASE =
   import.meta.env.VITE_API_BASE_URL || "http://localhost:3001";
@@ -10,7 +11,6 @@ const WELCOME_TEXT =
 
 const SUGGESTIONS = [
   "What is Beti Bachao Beti Padhao?",
-  "How can we improve the sex ratio?",
   "Explain Sukanya Samriddhi Yojana",
   "What are women's employment rights in India?",
   "How can child marriage be prevented?",
@@ -94,6 +94,20 @@ export default function SakhiAssistant({
   const messagesRef = useRef(null);
   const historyRef = useRef([]);
   const sendingRef = useRef(false);
+
+
+  // Track page navigation
+  const location = useLocation();
+  const previousPathRef = useRef(location.pathname);
+
+  // Minimize Sakhi whenever the user navigates to another page
+  useEffect(() => {
+    if (previousPathRef.current !== location.pathname) {
+      previousPathRef.current = location.pathname;
+      setMinimized(true);
+    }
+  }, [location.pathname]);
+
 
   /* ================= AUTO MINIMIZE ON SCROLL ================= */
 
@@ -422,8 +436,8 @@ export default function SakhiAssistant({
                 <div
                   key={message.id}
                   className={`sakhi-row ${message.role === "user"
-                      ? "sakhi-user"
-                      : ""
+                    ? "sakhi-user"
+                    : ""
                     }`}
                 >
 

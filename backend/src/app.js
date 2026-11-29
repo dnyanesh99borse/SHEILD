@@ -4,6 +4,8 @@ import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import chatRoutes from "./routes/chat.routes.js";
 import authRoutes from './routes/auth.routes.js';
+import pool from './config/db.js';
+
 
 const app = express();
 
@@ -44,5 +46,28 @@ app.get('/api/health', (req, res) => {
         timestamp: new Date().toISOString()
     });
 });
+
+
+app.get('/api/db-test', async (req, res) => {
+    try {
+        const [rows] = await pool.query(
+            'SELECT 1 AS connected, DATABASE() AS database_name'
+        );
+
+        res.json({
+            success: true,
+            message: 'MySQL connected successfully!',
+            ...rows[0]
+        });
+    } catch (error) {
+        console.error('Database test failed:', error.message);
+
+        res.status(500).json({
+            success: false,
+            message: 'Database connection failed'
+        });
+    }
+});
+
 
 export default app;

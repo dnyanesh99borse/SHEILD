@@ -1,23 +1,51 @@
-# Environment variables and secrets
+
+# ======================================
+# ENVIRONMENT VARIABLES AND SECRETS
+# ======================================
+
 .env
 .env.*
 !.env.example
-.env.local
 
-# Dependencies
+# ======================================
+# NODE.JS DEPENDENCIES
+# ======================================
+
 node_modules/
 
-# Build files
+# ======================================
+# BUILD OUTPUT
+# ======================================
+
 dist/
 build/
+coverage/
 
-# Logs
+# ======================================
+# LOG FILES
+# ======================================
+
 *.log
 npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
 
-# Operating system
+# ======================================
+# OPERATING SYSTEM FILES
+# ======================================
+
 .DS_Store
 Thumbs.db
+Desktop.ini
+
+# ======================================
+# EDITORS AND IDEs
+# ======================================
+
+.vscode/
+.idea/
+*.swp
+*.swo
 
 
 # Logs

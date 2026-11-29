@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { useAuth } from '../../context/useAuth';
 import './Navbar.css';
 
 const NAV_LINKS = [
@@ -14,6 +15,8 @@ const NAV_LINKS = [
 
 function Navbar() {
     const location = useLocation();
+    const { user, logout, isAuthenticated } = useAuth();
+
     const [scrollY, setScrollY] = useState(0);
     const [headerVisible, setHeaderVisible] = useState(true);
 
@@ -32,6 +35,7 @@ function Navbar() {
         };
 
         window.addEventListener('scroll', handleScroll, { passive: true });
+
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
@@ -68,9 +72,25 @@ function Navbar() {
                 </nav>
 
                 <div className="navbar-auth">
-                    <Link to="/login" className="btn-login">
-                        Sign In
-                    </Link>
+                    {isAuthenticated ? (
+                        <>
+                            <span className="navbar-user-name">
+                                {user.name}
+                            </span>
+
+                            <button
+                                type="button"
+                                className="btn-login"
+                                onClick={logout}
+                            >
+                                Logout
+                            </button>
+                        </>
+                    ) : (
+                        <Link to="/login" className="btn-login">
+                            Sign In
+                        </Link>
+                    )}
                 </div>
             </div>
         </header>

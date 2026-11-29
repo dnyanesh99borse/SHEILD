@@ -1,20 +1,26 @@
-import React from 'react';
-import { Navigate } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext.jsx';
 
-function ProtectedRoute({ children, allowedRoles }) {
-    const { isAuthenticated, hasRole } = useAuth();
+import { Navigate, Outlet, useLocation } from 'react-router-dom';
+import { useAuth } from '../../context/useAuth';
+
+function ProtectedRoute() {
+    const { isAuthenticated, isAuthLoading } = useAuth();
+    const location = useLocation();
+
+    if (isAuthLoading) {
+        return <div className="auth-loading">Verifying your session...</div>;
+    }
 
     if (!isAuthenticated) {
-        return <Navigate to="/login" replace />;
+        return (
+            <Navigate
+                to="/login"
+                state={{ from: location }}
+                replace
+            />
+        );
     }
 
-    if (allowedRoles && !allowedRoles.some(role => hasRole(role))) {
-        // If authenticated but doesn't have the right role, send them home
-        return <Navigate to="/" replace />;
-    }
-
-    return children;
+    return <Outlet />;
 }
 
 export default ProtectedRoute;

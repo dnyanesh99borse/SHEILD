@@ -151,3 +151,82 @@
     white-space: nowrap;
   }
 }
+
+
+
+
+
+
+.navbar-auth {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.navbar-user-name {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.navbar-auth button.btn-login {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+
+
+
+/* Authenticated User Name */
+.navbar-user-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 16px;
+    color: #000000;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+
+    background: rgba(201, 168, 76, 0.08);
+    border: 1px solid rgba(201, 168, 76, 0.25);
+    border-radius: 8px;
+
+    transition: all 0.25s ease;
+}
+
+.navbar-user-name::before {
+    content: '✓';
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 20px;
+    height: 20px;
+    color: #071321;
+    background: #c9a84c;
+    border-radius: 50%;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.navbar-user-name:hover {
+    background: rgba(201, 168, 76, 0.14);
+    border-color: rgba(201, 168, 76, 0.5);
+}
+
+/* Logout button alignment */
+.navbar-auth {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.navbar-auth button.btn-login {
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+}

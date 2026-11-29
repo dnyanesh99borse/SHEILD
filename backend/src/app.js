@@ -7,6 +7,9 @@ import authRoutes from './routes/auth.routes.js';
 
 const app = express();
 
+app.set('trust proxy', 1);
+// Trust the Vercel proxy
+
 // Security headers
 app.use(helmet());
 

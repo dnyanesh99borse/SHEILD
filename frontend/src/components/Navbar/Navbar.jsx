@@ -43,7 +43,7 @@ function Navbar() {
         <header
             className="navbar"
             style={{
-                background: scrollY > 60 ? 'rgba(5,13,26,.76)' : 'transparent',
+                background: scrollY > 60 ? 'rgba(5,13,26,.76)' : 'rgba(188, 189, 192, 0.19)',
                 backdropFilter: scrollY > 60 ? 'blur(24px) saturate(1.5)' : 'none',
                 borderBottom: scrollY > 60 ? '1px solid rgba(201,168,76,.1)' : 'none',
                 transform: headerVisible ? 'translateY(0)' : 'translateY(-100%)',

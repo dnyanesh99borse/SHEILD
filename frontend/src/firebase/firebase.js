@@ -15,3 +15,5 @@ const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 export const db = getFirestore(app);
 
 export default app;
+
+console.log("SHIELD Firebase Project:", app.options.projectId);

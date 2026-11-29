@@ -84,7 +84,7 @@ function AppLayout() {
           <Route
             path="/risk-map"
             element={
-              <ProtectedRoute allowedRoles={['gov_admin', 'ngo_user']}>
+              <ProtectedRoute>
                 <RiskMap />
               </ProtectedRoute>
             }
@@ -93,7 +93,7 @@ function AppLayout() {
           <Route
             path="/region/:id"
             element={
-              <ProtectedRoute allowedRoles={['gov_admin', 'ngo_user']}>
+              <ProtectedRoute>
                 <RegionAnalysis />
               </ProtectedRoute>
             }
@@ -102,7 +102,7 @@ function AppLayout() {
           <Route
             path="/data-insights"
             element={
-              <ProtectedRoute allowedRoles={['gov_admin', 'ngo_user']}>
+              <ProtectedRoute>
                 <DataInsights />
               </ProtectedRoute>
             }

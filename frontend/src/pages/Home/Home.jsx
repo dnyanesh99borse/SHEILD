@@ -445,7 +445,7 @@ export default function Home() {
       </header> */}
 
       {/* ════════════════════════════════════════
-                      HERO
+       ============================== HERO ==========================================
       ════════════════════════════════════════ */}
       <section style={{
         position: "relative",
@@ -559,14 +559,56 @@ export default function Home() {
           </p>
 
 
-          <button className="btn-solid"
+          <button
+            className="btn-solid"
             onClick={() => navigate("/NGO")}
             style={{
-              display: "flex", gap: 16, alignItems: "center",
+              display: "flex",
+              gap: 16,
+              alignItems: "center",
+
               opacity: heroLoaded ? 1 : 0,
               transform: heroLoaded ? "translateY(0)" : "translateY(28px)",
-              transition: "opacity 0.9s 0.8s, transform 0.9s 0.8s cubic-bezier(0.16,1,0.3,1)",
-            }}>Begin The Change</button>
+
+              boxShadow: `
+      0 5px 0 #987021,
+      0 9px 20px rgba(0, 0, 0, 0.22),
+      0 0 22px rgba(212, 168, 67, 0.2)
+    `,
+
+              transition: `
+      opacity 0.9s 0.8s,
+      transform 0.9s 0.8s cubic-bezier(0.16,1,0.3,1),
+      box-shadow 0.3s ease,
+      filter 0.3s ease
+    `,
+
+              cursor: "pointer",
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.transform = "translateY(-4px)";
+              e.currentTarget.style.boxShadow = `
+      0 8px 0 #987021,
+      0 15px 28px rgba(0, 0, 0, 0.25),
+      0 0 30px rgba(212, 168, 67, 0.35)
+    `;
+              e.currentTarget.style.filter = "brightness(1.08)";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.transform = "translateY(0)";
+              e.currentTarget.style.boxShadow = `
+      0 5px 0 #987021,
+      0 9px 20px rgba(0, 0, 0, 0.22),
+      0 0 22px rgba(212, 168, 67, 0.2)
+    `;
+              e.currentTarget.style.filter = "brightness(1)";
+            }}
+            onMouseDown={(e) => {
+              e.currentTarget.style.transform = "translateY(2px)";
+            }}
+          >
+            Begin The Change
+          </button>
 
 
           {/* Scroll indicator */}
@@ -768,24 +810,54 @@ export default function Home() {
               justifyContent: "center",
               gap: "12px",
 
-              background: "black",
+              background: "linear-gradient(135deg, #171717, #292929)",
               color: "white",
-              bordercolor: "rgba(154,127,51,0.927)",
-              boxshadow: "0 6px 20px rgba(184,146,46,0.2)",
 
-              border: "1px solid #c4b5fd",
+              border: "1px solid rgba(212, 168, 67, 0.8)",
 
               width: "25vw",
-              heigh: "6vw",
+              minWidth: "220px",
+              height: "6vw",
+              minHeight: "60px",
+
               padding: "12px 22px",
-              borderRadius: "0px",
+              borderRadius: "8px",
+
               cursor: "pointer",
               fontSize: "21px",
               fontWeight: 600,
 
-              boxShadow: "0px 10px 14px #black",
+              boxShadow: `
+      0 5px 0 #987021,
+      0 9px 20px rgba(0, 0, 0, 0.3),
+      0 0 22px rgba(212, 168, 67, 0.2)
+    `,
 
-              transition: "all 0.2s ease",
+              transition: "all 0.3s ease",
+            }}
+
+            onMouseEnter={(e) => {
+              e.currentTarget.style.transform = "translateY(-4px)";
+              e.currentTarget.style.boxShadow = `
+      0 8px 0 #987021,
+      0 15px 28px rgba(0, 0, 0, 0.35),
+      0 0 30px rgba(212, 168, 67, 0.4)
+    `;
+              e.currentTarget.style.filter = "brightness(1.15)";
+            }}
+
+            onMouseLeave={(e) => {
+              e.currentTarget.style.transform = "translateY(0)";
+              e.currentTarget.style.boxShadow = `
+      0 5px 0 #987021,
+      0 9px 20px rgba(0, 0, 0, 0.3),
+      0 0 22px rgba(212, 168, 67, 0.2)
+    `;
+              e.currentTarget.style.filter = "brightness(1)";
+            }}
+
+            onMouseDown={(e) => {
+              e.currentTarget.style.transform = "translateY(2px)";
             }}
           >
             Future Planner
@@ -1047,6 +1119,38 @@ export default function Home() {
             <button
               className="btn-gold"
               onClick={() => navigate("/helpbox")}
+              style={{
+                cursor: "pointer",
+
+                boxShadow: `
+      0 5px 0 #987021,
+      0 9px 20px rgba(0, 0, 0, 0.22),
+      0 0 22px rgba(212, 168, 67, 0.2)
+    `,
+
+                transition: "all 0.3s ease",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = "translateY(-4px)";
+                e.currentTarget.style.boxShadow = `
+      0 8px 0 #987021,
+      0 15px 28px rgba(0, 0, 0, 0.25),
+      0 0 30px rgba(212, 168, 67, 0.4)
+    `;
+                e.currentTarget.style.filter = "brightness(1.08)";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = "translateY(0)";
+                e.currentTarget.style.boxShadow = `
+      0 5px 0 #987021,
+      0 9px 20px rgba(0, 0, 0, 0.22),
+      0 0 22px rgba(212, 168, 67, 0.2)
+    `;
+                e.currentTarget.style.filter = "brightness(1)";
+              }}
+              onMouseDown={(e) => {
+                e.currentTarget.style.transform = "translateY(2px)";
+              }}
             >
               Request Help
             </button>

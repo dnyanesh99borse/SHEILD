@@ -9,6 +9,7 @@
 .sakhi-root {
   font-family: "Poppins", sans-serif;
   box-sizing: border-box;
+  cursor: pointer;
 }
 
 .sakhi-root *,
@@ -44,6 +45,7 @@
     0 0 25px rgba(212, 168, 67, 0.08);
 
   animation: sakhi-panel-appear 0.35s ease;
+
 }
 
 /* Embedded version, if used inside another container */
@@ -203,8 +205,8 @@
   border: none;
   border-radius: 11px;
 
-  background: rgba(255, 255, 255, 0.09);
-  color: #ffffff;
+  background: rgba(221, 221, 221, 0.355);
+  color: #000000d3;
 
   font-size: 15px;
   cursor: pointer;
@@ -213,7 +215,7 @@
 }
 
 .sakhi-hbtn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(148, 148, 148, 0.18);
   transform: translateY(-1px);
 }
 
@@ -780,4 +782,153 @@
   .sakhi-chips {
     padding: 8px 10px;
   }
+}
+
+
+
+/*================================ css for hero section glass chat effect ==============================*/
+
+/* =========================================================
+   SAKHI AI - HOMEPAGE GLASSMORPHISM DESIGN
+   Applies only when expanded on the homepage
+   ========================================================= */
+
+.sakhi-panel.sakhi-hero-glass {
+  width: min(670px, calc(100vw - 32px)); /*---- special width for hero ----*/
+  background: rgba(255, 255, 255, 0.029);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 24px;
+
+  box-shadow:
+    0 12px 40px rgba(22, 38, 55, 0.12),
+    0 2px 10px rgba(255, 255, 255, 0.12);
+
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Header */
+
+.sakhi-panel.sakhi-hero-glass .sakhi-header {
+  background: rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.sakhi-panel.sakhi-hero-glass .sakhi-hname {
+  color: #172b3a;
+}
+
+.sakhi-panel.sakhi-hero-glass .sakhi-hstatus {
+  color: #397e79;
+}
+
+.sakhi-panel.sakhi-hero-glass .sakhi-dot {
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* Language strip */
+
+.sakhi-panel.sakhi-hero-glass .sakhi-langstrip {
+  background: rgba(255, 255, 255, 0.10);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.sakhi-panel.sakhi-hero-glass .sakhi-lchip {
+  background: rgba(212, 168, 67, 0.13);
+  border: 1px solid rgba(212, 168, 67, 0.3);
+  color: #80601c;
+}
+
+/* Transparent message area */
+
+.sakhi-panel.sakhi-hero-glass .sakhi-msgs {
+  background: transparent;
+}
+
+/* Bot message - frosted glass */
+
+.sakhi-panel.sakhi-hero-glass .sakhi-bubble.bot {
+  background: rgba(255, 255, 255, 0.48);
+  color: #243746;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 3px 12px rgba(30, 50, 65, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* User message - translucent teal */
+
+.sakhi-panel.sakhi-hero-glass .sakhi-bubble.user {
+  background: rgba(42, 157, 143, 0.82);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 3px 12px rgba(42, 157, 143, 0.12);
+}
+
+/* Message timestamps */
+
+.sakhi-panel.sakhi-hero-glass .sakhi-mtime {
+  color: #536675;
+}
+
+/* Suggested questions */
+
+.sakhi-panel.sakhi-hero-glass .sakhi-chips {
+  background: rgba(255, 255, 255, 0.10);
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.sakhi-panel.sakhi-hero-glass .sakhi-chips-lbl {
+  color: #80601c;
+}
+
+.sakhi-panel.sakhi-hero-glass .sakhi-chip {
+  background: rgba(255, 255, 255, 0.38);
+  border: 1px solid rgba(212, 168, 67, 0.35);
+  color: #263d4b;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.sakhi-panel.sakhi-hero-glass .sakhi-chip:hover:not(:disabled) {
+  background: rgba(212, 168, 67, 0.2);
+  color: #263d4b;
+}
+
+/* Input area */
+
+.sakhi-panel.sakhi-hero-glass .sakhi-inputarea {
+  background: rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.sakhi-panel.sakhi-hero-glass .sakhi-inputrow {
+  background: rgba(255, 255, 255, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 3px 12px rgba(30, 50, 65, 0.05);
+}
+
+.sakhi-panel.sakhi-hero-glass .sakhi-inputrow:focus-within {
+  border-color: rgba(42, 157, 143, 0.65);
+}
+
+.sakhi-panel.sakhi-hero-glass .sakhi-textarea {
+  color: #203747;
+}
+
+.sakhi-panel.sakhi-hero-glass .sakhi-textarea::placeholder {
+  color: #71818c;
+}
+
+.sakhi-panel.sakhi-hero-glass .sakhi-footer {
+  color: #617481;
+}
+
+/* Typing indicator */
+
+.sakhi-panel.sakhi-hero-glass .sakhi-tbubble {
+  background: rgba(255, 255, 255, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.55);
 }

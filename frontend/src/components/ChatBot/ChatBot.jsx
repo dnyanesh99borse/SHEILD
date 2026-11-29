@@ -290,10 +290,11 @@ export default function SakhiAssistant({
     }
     : {};
 
-  const panelClassName = [
+  const panelClassName = [           /*=================== FOR HERO SECTION SAKHI GLASS EFFECT ============================ */
     "sakhi-panel",
     inline ? "sakhi-inline" : "",
-    minimized ? "sakhi-minimized" : ""
+    minimized ? "sakhi-minimized" : "",
+    location.pathname === "/" && !minimized ? "sakhi-hero-glass" : ""
   ].filter(Boolean).join(" ");
 
   const statusText = loading

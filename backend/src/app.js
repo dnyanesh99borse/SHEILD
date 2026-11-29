@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
+import chatRoutes from "./routes/chat.routes.js";
 
 const app = express();
 
@@ -25,6 +26,8 @@ const limiter = rateLimit({
 });
 
 app.use('/api', limiter);
+// Sakhi AI chat API
+app.use('/api/chat', chatRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {

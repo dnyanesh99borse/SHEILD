@@ -83,11 +83,7 @@ function AppLayout() {
 
           <Route
             path="/risk-map"
-            element={
-              <ProtectedRoute>
-                <RiskMap />
-              </ProtectedRoute>
-            }
+            element={<RiskMap />}
           />
 
           <Route
@@ -101,11 +97,7 @@ function AppLayout() {
 
           <Route
             path="/data-insights"
-            element={
-              <ProtectedRoute>
-                <DataInsights />
-              </ProtectedRoute>
-            }
+            element={<DataInsights />}
           />
 
           <Route

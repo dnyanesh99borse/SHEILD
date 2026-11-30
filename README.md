@@ -1,6 +1,8 @@
 <div align="center">
 
-<img src="docs/images/shield-banner.png" alt="SHIELD — Bridging the Gender Gap" width="100%">
+<img width="1917" height="1080" alt="Screenshot 2026-11-30 151405" src="https://github.com/user-attachments/assets/d0ccb784-a9f0-4175-be67-bc46231f5e7e" />
+
+
 
 # 🌸 SHIELD
 ### Gender Equity Intelligence Platform
@@ -116,15 +118,28 @@ A clean interface designed so non-technical users can explore complex data. `[VE
 
 ## 🖼️ Platform Screenshots
 
-| Home | Risk Map |
-|:---:|:---:|
-| ![Home](docs/images/home.png) | ![Risk Map](docs/images/risk-map.png) |
-
-| AI Assistant | District Insights |
-|:---:|:---:|
-| ![AI Assistant](docs/images/ai-assistant.png) | ![Insights](docs/images/insights.png) |
-
-> 💡 Add your real screenshots to `docs/images/` using these filenames, or update the paths above.
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <b>🏠 Home</b><br><br>
+      <img width="100%" alt="SHIELD Home" src="https://github.com/user-attachments/assets/37412063-ba81-4f71-a2fd-4242948e72f5" />
+    </td>
+    <td align="center" width="50%">
+      <b>🗺️ Risk Map</b><br><br>
+      <img width="100%" alt="SHIELD Risk Map" src="https://github.com/user-attachments/assets/0a6f642d-2142-4223-8d06-f1340a2d86de" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <b>🤖 AI Assistant</b><br><br>
+      <img width="100%" alt="SHIELD AI Assistant" src="https://github.com/user-attachments/assets/989c15df-a809-4915-83eb-b829e5921548" />
+    </td>
+    <td align="center" width="50%">
+      <b>📊 District Insights</b><br><br>
+      <img width="100%" alt="SHIELD District Insights" src="https://github.com/user-attachments/assets/4213f181-3f0a-46c1-82b8-f7c81cdc0de8" />
+    </td>
+  </tr>
+</table>
 
 ---
 

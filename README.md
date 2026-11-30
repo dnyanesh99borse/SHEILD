@@ -1,93 +1,207 @@
 <div align="center">
 
-# 🛡️ SHIELD
+<img src="docs/images/shield-banner.png" alt="SHIELD — Bridging the Gender Gap" width="100%">
 
-### [ONE-LINE TAGLINE: what SHIELD does and for whom]
+# 🌸 SHIELD
+### Gender Equity Intelligence Platform
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Build](https://img.shields.io/badge/build-passing-brightgreen)](#)
-[![Stars](https://img.shields.io/github/stars/dnyanesh99borse/SHEILD?style=social)](https://github.com/dnyanesh99borse/SHEILD/stargazers)
-[![Issues](https://img.shields.io/github/issues/dnyanesh99borse/SHEILD)](https://github.com/dnyanesh99borse/SHEILD/issues)
-[![Last Commit](https://img.shields.io/github/last-commit/dnyanesh99borse/SHEILD)](https://github.com/dnyanesh99borse/SHEILD/commits/main)
+**Bridging the Gender Gap Through Data, Technology & AI**
 
-[Live Demo](#) · [Demo Video](#) · [Report Bug](https://github.com/dnyanesh99borse/SHEILD/issues) · [Request Feature](https://github.com/dnyanesh99borse/SHEILD/issues)
+> *She Was Born Equal. Treated Less.*
 
-<!-- Add a hero screenshot or GIF here -->
-<img src="docs/assets/hero.png" alt="SHIELD Preview" width="85%"/>
+An AI-powered platform that turns gender equity data into awareness, insight, and action.
+
+<br>
+
+[![Live Website](https://img.shields.io/badge/🌐_Live_Website-Visit_SHIELD-2E8B57?style=for-the-badge)](https://sheild-six.vercel.app/)
+[![GitHub](https://img.shields.io/badge/GitHub-Source_Code-181717?style=for-the-badge&logo=github)](https://github.com/dnyanesh99borse/SHEILD)
+
+[![React](https://img.shields.io/badge/Frontend-React-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![Node.js](https://img.shields.io/badge/Backend-Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://sheild-six.vercel.app/)
+
+<br>
+
+**Explore. Understand. Empower.**
 
 </div>
 
 ---
 
-## 📑 Table of Contents
+## 📌 Table of Contents
+
+- [About SHIELD](#-about-shield)
 - [The Problem](#-the-problem)
-- [The Solution](#-the-solution)
+- [Our Vision](#-our-vision)
 - [Key Features](#-key-features)
-- [Architecture](#-architecture)
-- [Tech Stack](#-tech-stack)
-- [Getting Started](#-getting-started)
-- [Usage](#-usage)
+- [Platform Screenshots](#-platform-screenshots)
+- [Technology Stack](#-technology-stack)
+- [System Architecture](#-system-architecture)
+- [How SHIELD Works](#-how-shield-works)
 - [Project Structure](#-project-structure)
-- [Security Considerations](#-security-considerations)
-- [Results & Impact](#-results--impact)
-- [Roadmap](#-roadmap)
+- [Getting Started](#-getting-started)
+- [Environment Variables](#-environment-variables)
+- [API Overview](#-api-overview)
+- [Database & Data Management](#-database--data-management)
+- [Deployment](#-deployment)
+- [Security](#-security)
+- [Future Enhancements](#-future-enhancements)
 - [Contributing](#-contributing)
-- [License](#-license)
+- [Acknowledgements](#-acknowledgements)
 - [Author](#-author)
+- [License](#-license)
 
 ---
 
-## 🎯 The Problem
-[2–3 sentences: the real-world problem. Add one concrete statistic or scenario if you have one.]
+## 🌍 About SHIELD
 
-## 💡 The Solution
-[2–3 sentences: how SHIELD solves it and what makes it different from existing approaches.]
+**SHIELD (Gender Equity Intelligence Platform)** is a technology-driven initiative that uses data analytics, artificial intelligence, and accessible design to understand, visualize, and address gender inequality.
+
+It brings gender equity indicators, district-level insights, an AI-powered assistant, and awareness resources into one unified ecosystem. Instead of treating gender inequality as an abstract social issue, SHIELD makes it **measurable, understandable, and actionable**.
+
+Through interactive visualizations and conversational AI, users can explore regional disparities, understand key indicators, and find reliable information about gender equality.
+
+### 🎯 Our Mission
+
+> To make gender equity information more accessible, transparent, and actionable by combining technology, data, and artificial intelligence.
+
+---
+
+## ⚠️ The Problem
+
+Gender inequality affects access to education, healthcare, economic opportunity, safety, and social participation. Several barriers make it hard to understand and address:
+
+| Challenge | Impact |
+|---|---|
+| **Fragmented information** | Gender-related indicators are scattered across many sources |
+| **Limited accessibility** | Complex datasets are hard for ordinary citizens to interpret |
+| **Lack of regional visibility** | Local disparities hide behind national averages |
+| **Information gaps** | Reliable, understandable resources are hard to find |
+| **Limited data interaction** | Traditional dashboards lack conversational, user-friendly exploration |
+
+SHIELD addresses these challenges through one integrated, data-driven platform.
+
+---
+
+## 💡 Our Vision
+
+> A world where gender equity is not just discussed, but **measured, understood, and actively improved.**
+
+- Citizens can explore gender-related information easily
+- Regional disparities become more visible
+- Data supports better-informed decisions
+- AI makes complex information easier to understand
+- Awareness and technology work together to create meaningful change
+
+---
 
 ## ✨ Key Features
 
-| Feature | Description |
-|---|---|
-| 🔐 **[Feature 1]** | [What it does, in one line] |
-| ⚡ **[Feature 2]** | [What it does, in one line] |
-| 🤖 **[Feature 3]** | [What it does, in one line] |
-| 📊 **[Feature 4]** | [What it does, in one line] |
-| 🧩 **[Feature 5]** | [What it does, in one line] |
+### 🗺️ Interactive Gender Equity Risk Map
+Explore geographical variations in gender equity across regions, down to the district level. `[VERIFY: describe the map interactions, e.g. hover details, color-coded risk levels, filters]`
 
-## 🏗️ Architecture
+### 🤖 AI-Powered Assistant
+A conversational assistant that explains indicators, answers questions about gender equity, and helps users navigate the platform in plain language. `[VERIFY: name the model/API and what it can answer]`
 
-```mermaid
-flowchart LR
-    A[Client / UI] --> B[API Layer]
-    B --> C[Core Engine]
-    C --> D[(Database)]
-    C --> E[External Services]
-```
+### 📊 District-Level Insights
+Region-specific indicators that surface disparities national statistics hide. `[VERIFY: list indicators, e.g. education, health, economic participation, safety]`
 
-> Replace the nodes above with SHIELD's real components and data flow.
+### 📚 Awareness & Resources
+Curated, easy-to-understand information on gender-related issues, so that awareness leads to action. `[VERIFY]`
 
-**How it works**
-1. [Step 1: input or trigger]
-2. [Step 2: processing]
-3. [Step 3: detection / decision / output]
-4. [Step 4: response / alert / storage]
+### 📱 Accessible, Responsive Experience
+A clean interface designed so non-technical users can explore complex data. `[VERIFY: mention mobile support, accessibility choices]`
 
-## 🧰 Tech Stack
+---
+
+## 🖼️ Platform Screenshots
+
+| Home | Risk Map |
+|:---:|:---:|
+| ![Home](docs/images/home.png) | ![Risk Map](docs/images/risk-map.png) |
+
+| AI Assistant | District Insights |
+|:---:|:---:|
+| ![AI Assistant](docs/images/ai-assistant.png) | ![Insights](docs/images/insights.png) |
+
+> 💡 Add your real screenshots to `docs/images/` using these filenames, or update the paths above.
+
+---
+
+## 🧰 Technology Stack
 
 | Layer | Technologies |
 |---|---|
-| **Frontend** | [e.g., React, Tailwind] |
-| **Backend** | [e.g., Node.js / Spring Boot / FastAPI] |
-| **Database** | [e.g., MongoDB / PostgreSQL] |
-| **AI / ML** | [e.g., scikit-learn, TensorFlow, LLM API] |
-| **Security** | [e.g., JWT, bcrypt, WebAuthn, rate limiting] |
-| **DevOps** | [e.g., Docker, GitHub Actions] |
+| **Frontend** | React `[VERIFY: + Vite/CRA, Tailwind, map library e.g. Leaflet/D3]` |
+| **Backend** | Node.js `[VERIFY: + Express]` |
+| **Database** | `[VERIFY: MongoDB / PostgreSQL / static JSON datasets]` |
+| **AI / NLP** | `[VERIFY: LLM API used for the assistant]` |
+| **Data Visualization** | `[VERIFY: charting/map libraries]` |
+| **Deployment** | Vercel (frontend) `[VERIFY: backend host]` |
+
+---
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart LR
+    U[👤 User] --> F[React Frontend]
+    F --> M[Interactive Risk Map]
+    F --> C[AI Assistant UI]
+    F --> A[Node.js API]
+    A --> D[(Gender Equity Data)]
+    A --> L[AI / LLM Service]
+    L --> A
+    D --> A
+    A --> F
+```
+
+> `[VERIFY]` Adjust the nodes to match your actual services.
+
+---
+
+## 🔄 How SHIELD Works
+
+1. **Explore:** the user opens the platform and views the interactive risk map.
+2. **Drill down:** selecting a region reveals district-level equity indicators.
+3. **Ask:** the user questions the AI assistant in natural language.
+4. **Understand:** the platform returns clear, contextual explanations of the data.
+5. **Act:** awareness resources help users move from information to action.
+
+---
+
+## 📂 Project Structure
+
+```
+SHEILD/
+├── frontend/              # React application          [VERIFY]
+│   ├── public/
+│   └── src/
+│       ├── components/
+│       ├── pages/
+│       └── assets/
+├── backend/               # Node.js server             [VERIFY]
+│   ├── routes/
+│   ├── controllers/
+│   └── server.js
+├── docs/
+│   └── images/            # README banner & screenshots
+├── .env.example
+├── README.md
+└── LICENSE
+```
+
+> `[VERIFY]` Replace with the output of `tree -L 3 -I node_modules`.
+
+---
 
 ## 🚀 Getting Started
 
 ### Prerequisites
-- [Node.js ≥ 18 / Python ≥ 3.10 / JDK 17]
-- [Git]
-- [Docker (optional)]
+
+- [Node.js](https://nodejs.org/) v18 or higher
+- npm or yarn
+- Git
 
 ### Installation
 
@@ -96,99 +210,143 @@ flowchart LR
 git clone https://github.com/dnyanesh99borse/SHEILD.git
 cd SHEILD
 
-# 2. Install dependencies
-[npm install   |   pip install -r requirements.txt]
+# 2. Install backend dependencies
+cd backend
+npm install
 
-# 3. Configure environment variables
-cp .env.example .env
-
-# 4. Run the project
-[npm start   |   python main.py]
+# 3. Install frontend dependencies
+cd ../frontend
+npm install
 ```
 
-### Environment Variables
-
-| Variable | Description | Example |
-|---|---|---|
-| `[VAR_NAME]` | [Purpose] | `[example]` |
-| `[VAR_NAME]` | [Purpose] | `[example]` |
-
-### Run with Docker (optional)
-```bash
-docker compose up --build
-```
-
-## 📖 Usage
-[Show the primary workflow with a short example, a screenshot, or a code snippet.]
+### Run Locally
 
 ```bash
-[example command or API request]
+# Terminal 1: start the backend
+cd backend
+npm start
+
+# Terminal 2: start the frontend
+cd frontend
+npm start        # or: npm run dev
 ```
 
-<details>
-<summary><b>📡 API Reference</b> (click to expand)</summary>
+Open **http://localhost:3000** `[VERIFY: port]` in your browser.
+
+---
+
+## 🔐 Environment Variables
+
+Create a `.env` file in the relevant directory (see `.env.example`):
+
+```env
+# Backend
+PORT=5000
+[AI_API_KEY]=your_api_key_here
+[DATABASE_URL]=your_database_url_here
+
+# Frontend
+REACT_APP_API_URL=http://localhost:5000
+```
+
+| Variable | Description |
+|---|---|
+| `PORT` | Backend server port |
+| `[AI_API_KEY]` | API key for the AI assistant |
+| `[DATABASE_URL]` | Database connection string |
+| `REACT_APP_API_URL` | Backend base URL used by the frontend |
+
+> ⚠️ Never commit real keys. Make sure `.env` is listed in `.gitignore`.
+
+---
+
+## 📡 API Overview
 
 | Method | Endpoint | Description |
 |---|---|---|
-| `POST` | `/api/[endpoint]` | [Description] |
-| `GET` | `/api/[endpoint]` | [Description] |
+| `GET` | `/api/[VERIFY]` | Fetch district-level equity indicators |
+| `GET` | `/api/[VERIFY]` | Fetch risk-map data |
+| `POST` | `/api/[VERIFY]` | Send a message to the AI assistant |
 
-</details>
+---
 
-## 📂 Project Structure
+## 🗄️ Database & Data Management
 
-```
-SHEILD/
-├── [src/]            # Source code
-├── [docs/]           # Documentation & assets
-├── [tests/]          # Test suite
-├── .env.example      # Environment template
-├── README.md
-└── LICENSE
-```
+- **Data sources:** `[VERIFY: e.g. NFHS, Census, government open data, with links]`
+- **Processing:** `[VERIFY: how data is cleaned and normalized into risk scores]`
+- **Risk scoring:** `[VERIFY: briefly explain how the map's risk levels are computed]`
 
-## 🔒 Security Considerations
-- [e.g., Secrets are stored in environment variables, never committed]
-- [e.g., Input validation and sanitization on all endpoints]
-- [e.g., Passwords hashed, tokens expire, role-based access]
-- Found a vulnerability? Please open a private security advisory instead of a public issue.
+> Documenting your data sources and scoring method is the single strongest credibility boost for a project like this.
 
-## 📈 Results & Impact
-<!-- Recruiters love numbers. Only include metrics you can back up. -->
-- [e.g., Detection accuracy: X% on Y dataset]
-- [e.g., Response time reduced from X to Y]
-- [e.g., Tested with N users / N samples]
+---
 
-## 🗺️ Roadmap
-- [x] [Completed milestone]
-- [x] [Completed milestone]
-- [ ] [Planned feature]
-- [ ] [Planned feature]
+## ☁️ Deployment
 
-See the [open issues](https://github.com/dnyanesh99borse/SHEILD/issues) for the full list.
+- **Frontend:** deployed on [Vercel](https://sheild-six.vercel.app/)
+- **Backend:** `[VERIFY: Render / Railway / Vercel serverless]`
+
+---
+
+## 🛡️ Security
+
+- API keys and secrets are stored in environment variables, never in source control
+- `[VERIFY: input validation / rate limiting on the AI endpoint]`
+- `[VERIFY: CORS configuration]`
+- Found a vulnerability? Please report it privately via GitHub Security Advisories instead of opening a public issue.
+
+---
+
+## 🔭 Future Enhancements
+
+- [ ] Multilingual support for wider accessibility
+- [ ] Additional equity indicators and datasets
+- [ ] Trend analysis and year-over-year comparisons
+- [ ] Downloadable reports for policymakers and NGOs
+- [ ] Community-contributed awareness resources
+- [ ] Expanded AI assistant capabilities
+
+---
 
 ## 🤝 Contributing
+
 Contributions are welcome!
 
-1. Fork the repo
-2. Create your branch: `git checkout -b feature/amazing-feature`
-3. Commit your changes: `git commit -m "feat: add amazing feature"`
-4. Push: `git push origin feature/amazing-feature`
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/your-feature`
+3. Commit your changes: `git commit -m "feat: add your feature"`
+4. Push to the branch: `git push origin feature/your-feature`
 5. Open a Pull Request
 
-## 📄 License
-Distributed under the MIT License. See [`LICENSE`](LICENSE) for details.
+---
+
+## 🙏 Acknowledgements
+
+- `[VERIFY: data providers and open datasets]`
+- `[VERIFY: libraries, mentors, or organizations that supported the project]`
+- Everyone working toward a more equal world
+
+---
 
 ## 👨‍💻 Author
 
 **Dnyanesh Borse**
-B.Tech IT, NMIMS MPSTME, Mumbai
+B.Tech Information Technology, NMIMS MPSTME, Mumbai
 
-[![GitHub](https://img.shields.io/badge/GitHub-dnyanesh99borse-181717?logo=github)](https://github.com/dnyanesh99borse)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?logo=linkedin)](https://linkedin.com/in/[your-handle])
+[![GitHub](https://img.shields.io/badge/GitHub-dnyanesh99borse-181717?style=flat&logo=github)](https://github.com/dnyanesh99borse)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat&logo=linkedin)](https://www.linkedin.com/in/YOUR-HANDLE)
+
+---
+
+## 📄 License
+
+Distributed under the MIT License. See [`LICENSE`](LICENSE) for details. `[VERIFY: add a LICENSE file if none exists]`
+
+---
 
 <div align="center">
 
-⭐ If you found this project useful, consider giving it a star!
+**🌸 If SHIELD resonates with you, give it a ⭐ and help spread awareness.**
+
+*Explore. Understand. Empower.*
 
 </div>
